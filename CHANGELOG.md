@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0
+
+### Added
+
+- Android Bluetooth scan and connect permission APIs using Expo's permissions manager.
+- Platform-aware permission requirements and runtime response validation.
+
 ## 0.1.0
 
 ### Added
