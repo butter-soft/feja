@@ -1,22 +1,41 @@
-import { PermissionsAndroid, Platform } from "react-native";
+import { getBluetoothPermissionAsync, requestBluetoothPermissionAsync } from "@bvtter/feja";
+
+const kinds = ["scan", "connect"] as const;
+
+export const queryBluetoothPermissions = async () => {
+  const scan = await getBluetoothPermissionAsync("scan");
+  const connect = await getBluetoothPermissionAsync("connect");
+
+  const permissions = { scan, connect };
+  console.log("Bluetooth permissions:", permissions);
+
+  return permissions;
+};
 
 export const prepareBluetoothPermissions = async () => {
-  if (Platform.OS !== "android" || Platform.Version < 31) {
-    return;
-  }
+  for (const kind of kinds) {
+    const current = await getBluetoothPermissionAsync(kind);
+    console.log(`Bluetooth ${kind} before request:`, current);
 
-  const results = await PermissionsAndroid.requestMultiple([
-    PermissionsAndroid.PERMISSIONS.BLUETOOTH_SCAN,
-    PermissionsAndroid.PERMISSIONS.BLUETOOTH_CONNECT,
-  ]);
+    if (!current.required || current.response.granted) {
+      continue;
+    }
 
-  if (
-    Object.values(results).some((status) => status === PermissionsAndroid.RESULTS.NEVER_ASK_AGAIN)
-  ) {
-    throw new Error("Enable Nearby devices permission in Settings.");
-  }
+    if (!current.response.canAskAgain) {
+      throw new Error(`Enable Bluetooth ${kind} permission in Settings.`);
+    }
 
-  if (!Object.values(results).every((status) => status === PermissionsAndroid.RESULTS.GRANTED)) {
-    throw new Error("Bluetooth permissions are required.");
+    const requested = await requestBluetoothPermissionAsync(kind);
+    console.log(`Bluetooth ${kind} request result:`, requested);
+
+    if (!requested.required || requested.response.granted) {
+      continue;
+    }
+
+    if (!requested.response.canAskAgain) {
+      throw new Error(`Enable Bluetooth ${kind} permission in Settings.`);
+    }
+
+    throw new Error(`Bluetooth ${kind} permission is required.`);
   }
 };

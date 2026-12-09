@@ -1,3 +1,7 @@
+export { getBluetoothPermissionAsync, requestBluetoothPermissionAsync } from "./permissions/access";
+
+export { BluetoothPermissionResponseError } from "./permissions/errors";
+
 export { startRanging, stopRanging } from "./ranging/commands";
 export { getRangingSnapshot } from "./ranging/get-snapshot";
 export {
@@ -14,6 +18,12 @@ export type { BeaconTarget, BeaconTargetInput } from "./beacon/target";
 export type { BeaconAccuracy } from "./beacon/accuracy";
 export type { BeaconProximity } from "./beacon/proximity";
 export type { BeaconMeasurement } from "./beacon/measurement";
+
+export type {
+  BluetoothPermissionKind,
+  BluetoothPermissionResponse,
+  BluetoothPermissionRequirement,
+} from "./permissions/bluetooth";
 
 export type {
   BeaconRangingStartedEvent,

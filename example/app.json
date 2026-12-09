@@ -4,8 +4,7 @@
     "slug": "feja-example",
     "version": "1.0.0",
     "ios": {
-      "bundleIdentifier": "io.buttersoft.feja.example",
-      "appleTeamId": "N9D6FFLRS8"
+      "bundleIdentifier": "io.buttersoft.feja.example"
     },
     "android": {
       "package": "io.buttersoft.feja.example"

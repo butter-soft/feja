@@ -8,7 +8,7 @@ import {
   startBackgroundLocation,
   stopBackgroundLocation,
 } from "./background-location";
-import { prepareBluetoothPermissions } from "./bluetooth-permissions";
+import { prepareBluetoothPermissions, queryBluetoothPermissions } from "./bluetooth-permissions";
 
 const target: BeaconTargetInput = {
   uuid: "706E7568-5F70-656F-706C-655F74610032",
@@ -128,6 +128,12 @@ const RangingExample = () => {
               console.log("Ranging snapshot:", snapshot);
             })
             .catch(console.error);
+        }}
+      />
+      <Button
+        title="Bluetooth 권한 조회"
+        onPress={() => {
+          void queryBluetoothPermissions().catch(console.error);
         }}
       />
     </ScrollView>
